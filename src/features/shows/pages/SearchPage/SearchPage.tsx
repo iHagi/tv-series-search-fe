@@ -1,4 +1,6 @@
 import { useLocation } from 'react-router'
+import { useQuery } from '@tanstack/react-query'
+import { searchShows } from '../../api/shows.api'
 import { ShowList } from '../../components/ShowList/ShowList'
 import { useSearchQuery } from '../../hooks/useSearchQuery'
 import styles from './SearchPage.module.css'
@@ -6,7 +8,12 @@ import styles from './SearchPage.module.css'
 export function SearchPage() {
   const { inputValue, query, onChange, onSubmit } = useSearchQuery()
   const { search } = useLocation()
-  const result = {status: 'idle', data: []}
+
+  const result = useQuery({
+    queryKey: ['search', query],
+    queryFn: ({ signal }) => searchShows(query, signal),
+    enabled: query !== '',
+  })
 
   return (
     <section className={styles.page}>
@@ -26,9 +33,9 @@ export function SearchPage() {
         />
       </form>
 
-      {result.status === 'idle' && (
+      {/* {result.status === 'idle' && (
         <p className={styles.hint}>Start typing to find your favorite TV series.</p>
-      )}
+      )} */}
 
       {result.status === 'success' &&
         (result.data.length > 0 ? (
