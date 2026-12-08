@@ -1,5 +1,5 @@
 /**
- * Raw TVmaze response shapes, limited to the fields this app reads.
+ * Raw TVmaze response shapes.
  * Docs: https://www.tvmaze.com/api
  */
 

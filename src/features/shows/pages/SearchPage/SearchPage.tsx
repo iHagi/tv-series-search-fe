@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { searchShows } from '../../api/shows.api'
 import { ShowList } from '../../components/ShowList/ShowList'
 import { useSearchQuery } from '../../hooks/useSearchQuery'
-import { useIsSlowRequest } from '../../hooks/useIsSlowRequest'
+import { useSlowRequest } from '../../hooks/useSlowRequest'
 import { getErrorMessage } from '../../../../api/errorMessage'
 import styles from './SearchPage.module.css'
 
@@ -17,7 +17,7 @@ export function SearchPage() {
     enabled: query !== '',
   })
   // isLoading - a disabled query (empty search) stays "pending" forever.
-  const isSlow = useIsSlowRequest(result.isLoading ? query : null)
+  const isSlow = useSlowRequest(result.isLoading ? query : null)
 
   return (
     <section className={styles.page}>

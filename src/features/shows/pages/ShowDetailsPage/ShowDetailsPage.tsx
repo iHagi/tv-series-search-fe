@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation, useParams } from 'react-router'
 import { getShow } from '../../api/shows.api'
-import { useIsSlowRequest } from '../../hooks/useIsSlowRequest'
+import { useSlowRequest } from '../../hooks/useSlowRequest'
 import { ShowDetailsView } from './ShowDetailsView'
 import styles from './ShowDetailsPage.module.css'
 import { SEARCH_PATH, type ShowLinkState } from '../../../../app/routes'
@@ -23,7 +23,7 @@ export function ShowDetailsPage() {
     enabled: isValidId,
   })
 
-  const isSlow = useIsSlowRequest(result.isLoading ? String(showId) : null)
+  const isSlow = useSlowRequest(result.isLoading ? String(showId) : null)
 
   return (
     <article className={styles.page}>
