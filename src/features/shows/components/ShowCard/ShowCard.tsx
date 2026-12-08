@@ -12,7 +12,7 @@ export function ShowCard({ show, fromSearch }: ShowCardProps) {
   const linkState: ShowLinkState = { fromSearch }
 
   return (
-    <Link to={showDetailsPath(show.id)} state={linkState} >
+    <Link to={showDetailsPath(show.id)} state={linkState} className={styles.card}>
       <div className={styles.image}>
         {show.imageUrl && <img src={show.imageUrl} alt={`Poster for ${show.name}`} loading="lazy" />}
       </div>

@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { searchShows } from '../../api/shows.api'
 import { ShowList } from '../../components/ShowList/ShowList'
 import { useSearchQuery } from '../../hooks/useSearchQuery'
+import { useIsSlowRequest } from '../../hooks/useIsSlowRequest'
 import styles from './SearchPage.module.css'
 
 export function SearchPage() {
@@ -14,6 +15,8 @@ export function SearchPage() {
     queryFn: ({ signal }) => searchShows(query, signal),
     enabled: query !== '',
   })
+  // isLoading - a disabled query (empty search) stays "pending" forever.
+  const isSlow = useIsSlowRequest(result.isLoading ? query : null)
 
   return (
     <section className={styles.page}>
@@ -33,9 +36,15 @@ export function SearchPage() {
         />
       </form>
 
-      {/* {result.status === 'idle' && (
+      {query === '' && (
         <p className={styles.hint}>Start typing to find your favorite TV series.</p>
-      )} */}
+      )}
+
+      {result.isLoading && (
+        <p className={styles.hint} role="status">
+          {isSlow ? 'This is taking longer than usual. Your internet connection may be slow.' : 'Loading…'}
+        </p>
+      )}
 
       {result.status === 'success' &&
         (result.data.length > 0 ? (
