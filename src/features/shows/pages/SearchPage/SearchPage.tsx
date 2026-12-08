@@ -4,6 +4,7 @@ import { searchShows } from '../../api/shows.api'
 import { ShowList } from '../../components/ShowList/ShowList'
 import { useSearchQuery } from '../../hooks/useSearchQuery'
 import { useIsSlowRequest } from '../../hooks/useIsSlowRequest'
+import { getErrorMessage } from '../../../../api/errorMessage'
 import styles from './SearchPage.module.css'
 
 export function SearchPage() {
@@ -44,6 +45,15 @@ export function SearchPage() {
         <p className={styles.hint} role="status">
           {isSlow ? 'This is taking longer than usual. Your internet connection may be slow.' : 'Loading…'}
         </p>
+      )}
+
+      {result.isError && (
+        <div className={styles.hint} role="alert">
+          <p>{getErrorMessage(result.error)}</p>
+          <button type="button" onClick={() => result.refetch()}>
+            Try again
+          </button>
+        </div>
       )}
 
       {result.status === 'success' &&

@@ -8,7 +8,6 @@ export const REQUEST_TIMEOUT_MS = 15_000
 export const tvMazeClient = axios.create({
   baseURL: TV_MAZE_BASE_URL,
   timeout: REQUEST_TIMEOUT_MS,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  // Gives timeouts their own error code - ETIMEDOUT
+  transitional: { clarifyTimeoutError: true },
 });
