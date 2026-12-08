@@ -6,7 +6,7 @@ export function toShowSummary(show: TvMazeShow): ShowSummary {
     id: show.id,
     name: show.name,
     imageUrl: show.image?.medium ?? null,
-    premieredYear: show.premiered ? new Date(show.premiered).getFullYear() : null,
+    premieredYear: show.premiered ? new Date(show.premiered).getUTCFullYear() : null,
     rating: show.rating?.average ?? null,
     genres: show.genres ?? [],
   }
