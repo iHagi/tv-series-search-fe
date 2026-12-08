@@ -1,13 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { getShow } from '../../api/shows.api'
 import { ShowDetailsView } from './ShowDetailsView'
 import styles from './ShowDetailsPage.module.css'
+import { SEARCH_PATH, type ShowLinkState } from '../../../../app/routes'
 
 export function ShowDetailsPage() {
   const { id } = useParams()
   const showId = Number(id)
   const isValidId = Number.isInteger(showId) && showId > 0
+  const { state } = useLocation()
+  const fromSearch = (state as ShowLinkState | null)?.fromSearch ?? ''
+  const backToSearch = { pathname: SEARCH_PATH, search: fromSearch }
 
   const result = useQuery({
     queryKey: ['shows', showId],
@@ -17,7 +21,7 @@ export function ShowDetailsPage() {
 
   return (
     <article className={styles.page}>
-        <Link to="/" className={styles.back}>
+        <Link to={backToSearch} className={styles.back}>
         ← Back to search
          </Link>
         <>

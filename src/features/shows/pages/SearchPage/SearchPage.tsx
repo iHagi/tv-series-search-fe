@@ -19,13 +19,13 @@ export function SearchPage() {
     <section className={styles.page}>
       <form className={styles.form} role="search" onSubmit={onSubmit}>
         <label htmlFor="show-search" className={styles.label}>
-          Search TV series
+          Search for TV shows
         </label>
         <input
           id="show-search"
           className={styles.input}
           type="search"
-          placeholder="e.g. Breaking Bad"
+          placeholder="e.g. The office"
           autoComplete="off"
           autoFocus
           value={inputValue}
@@ -42,7 +42,7 @@ export function SearchPage() {
           <ShowList shows={result.data} fromSearch={search} />
         ) : (
           <p className={styles.hint} role="status">
-            No TV series found for “{query}”. Check the spelling or try another name.
+            No TV shows found for “{query}”. Try again.
           </p>
         ))}
     </section>

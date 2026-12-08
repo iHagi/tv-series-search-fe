@@ -1,5 +1,6 @@
 import type { ShowSummary } from '../../types/show.types'
 import { ShowCard } from '../ShowCard/ShowCard'
+import styles from './ShowList.module.css'
 
 interface ShowListProps {
   shows: ShowSummary[]
@@ -8,7 +9,7 @@ interface ShowListProps {
 
 export function ShowList({ shows, fromSearch }: ShowListProps) {
   return (
-    <ul aria-label="Search results">
+    <ul className={styles.list} aria-label="Search results">
       {shows.map((show) => (
         <li key={show.id}>
           <ShowCard show={show} fromSearch={fromSearch} />
