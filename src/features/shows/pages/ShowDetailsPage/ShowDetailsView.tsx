@@ -6,6 +6,7 @@ interface ShowDetailsViewProps {
   show: ShowDetails
 }
 
+/** One row of the facts list. Missing facts are left out, not shown blank. */
 function Fact({ label, value }: { label: string; value: string | null }) {
   if (value === null) return null
   return (
@@ -17,6 +18,7 @@ function Fact({ label, value }: { label: string; value: string | null }) {
 }
 
 export function ShowDetailsView({ show }: ShowDetailsViewProps) {
+  // Fall back to the list-size poster if there is no full-size one.
   const posterUrl = show.largeImageUrl ?? show.imageUrl
 
   return (

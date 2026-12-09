@@ -5,6 +5,7 @@ import { useDebouncedCallback } from './useDebouncedCallback'
 // Pause in typing before a search runs, so we do not send a request per keystroke
 export const SEARCH_DEBOUNCE_MS = 500
 
+// URL parameter holding the search, e.g. /?q=office. Keeps Back and shared links working.
 const QUERY_PARAM = 'q'
 
 export interface SearchQuery {
@@ -17,6 +18,7 @@ export interface SearchQuery {
 export function useSearchQuery(): SearchQuery {
   const [searchParams, setSearchParams] = useSearchParams()
   const urlQuery = searchParams.get(QUERY_PARAM) ?? ''
+  // Seeded from the URL once, typing lives here until it is committed to the URL.
   const [inputValue, setInputValue] = useState(urlQuery)
 
   // Replaces the history entry, so every pause in typing does not become a Back step.

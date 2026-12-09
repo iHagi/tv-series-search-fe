@@ -17,6 +17,7 @@
   font-weight: 600;
 }
 
+/* Phones: poster above the text. From 720px: poster beside it. */
 .layout {
   display: grid;
   grid-template-columns: 1fr;
