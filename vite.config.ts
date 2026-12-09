@@ -7,6 +7,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
+    // Tests run on the TVmaze origin
+    environmentOptions: { jsdom: { url: 'https://api.tvmaze.com' } },
     setupFiles: ['./src/test/setup.ts'],
   },
 })

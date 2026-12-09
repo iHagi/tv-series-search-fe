@@ -23,7 +23,7 @@ export function SearchPage() {
     <section className={styles.page}>
       <form className={styles.form} role="search" onSubmit={onSubmit}>
         <label htmlFor="show-search" className={styles.label}>
-          Search for TV shows
+          Search for TV series by name
         </label>
         <input
           id="show-search"
